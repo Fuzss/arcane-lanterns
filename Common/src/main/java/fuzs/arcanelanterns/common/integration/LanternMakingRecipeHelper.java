@@ -2,7 +2,7 @@ package fuzs.arcanelanterns.common.integration;
 
 import fuzs.arcanelanterns.common.ArcaneLanterns;
 import fuzs.arcanelanterns.common.init.ModRegistry;
-import fuzs.puzzleslib.common.api.init.v3.registry.ContentRegistrationHelper;
+import fuzs.puzzleslib.common.api.init.v4.ContentRegistrationHelper;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.crafting.RecipeHolder;

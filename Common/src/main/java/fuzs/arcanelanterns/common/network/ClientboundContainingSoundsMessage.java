@@ -21,7 +21,7 @@ public record ClientboundContainingSoundsMessage(BlockPos blockPos) implements C
             public void accept(Context context) {
                 context.level()
                         .playLocalSound(ClientboundContainingSoundsMessage.this.blockPos,
-                                SoundEvents.CHAIN_BREAK,
+                                SoundEvents.CHAIN.breakSound().orElseThrow().value(),
                                 SoundSource.BLOCKS,
                                 1,
                                 0.6F,

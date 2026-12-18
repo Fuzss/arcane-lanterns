@@ -6,7 +6,7 @@ import fuzs.arcanelanterns.common.world.level.block.ArcaneLanternBlock;
 import fuzs.arcanelanterns.common.world.level.block.LanternMakerBlock;
 import fuzs.arcanelanterns.common.world.level.block.SparkBlock;
 import fuzs.arcanelanterns.common.world.level.block.entity.*;
-import fuzs.puzzleslib.common.api.init.v3.registry.RegistryManager;
+import fuzs.puzzleslib.common.api.init.v4.registrar.RegistryManager;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.CreativeModeTab;
@@ -17,8 +17,8 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.MapColor;
@@ -34,7 +34,7 @@ public class ModRegistry {
             () -> BlockBehaviour.Properties.of()
                     .mapColor(MapColor.FIRE)
                     .replaceable()
-                    .sound(SoundType.WOOL)
+                    .sound(BlockSoundSets.WOOL)
                     .randomTicks()
                     .instabreak()
                     .noLootTable()

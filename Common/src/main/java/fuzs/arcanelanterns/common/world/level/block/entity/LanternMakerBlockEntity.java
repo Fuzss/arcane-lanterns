@@ -5,16 +5,16 @@ import fuzs.arcanelanterns.common.network.ClientboundCraftLanternParticlesMessag
 import fuzs.arcanelanterns.common.world.item.crafting.LanternMakingRecipe;
 import fuzs.puzzleslib.common.api.block.v1.entity.TickingBlockEntity;
 import fuzs.puzzleslib.common.api.container.v1.ContainerSerializationHelper;
-import fuzs.puzzleslib.common.api.container.v1.ListBackedContainer;
 import fuzs.puzzleslib.common.api.network.v4.MessageSender;
 import fuzs.puzzleslib.common.api.network.v4.PlayerSet;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.player.StackedItemContents;
 import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.item.ItemStack;
@@ -24,12 +24,11 @@ import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.ListBackedContainer;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
-
-import java.util.List;
 
 public class LanternMakerBlockEntity extends BlockEntity implements CraftingContainer, ListBackedContainer, TickingBlockEntity {
     private final RecipeManager.CachedCheck<CraftingInput, LanternMakingRecipe> quickCheck;
@@ -77,7 +76,7 @@ public class LanternMakerBlockEntity extends BlockEntity implements CraftingCont
         Block.getDrops(state, serverLevel, pos, blockEntityAbove, null, ItemStack.EMPTY).forEach((itemStack) -> {
             dropItemStack(serverLevel, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, itemStack);
         });
-        state.spawnAfterBreak(serverLevel, pos, ItemStack.EMPTY, true);
+        state.spawnAfterBreak(serverLevel, pos, ItemStack.EMPTY, true, null);
     }
 
     @Override
@@ -98,13 +97,13 @@ public class LanternMakerBlockEntity extends BlockEntity implements CraftingCont
     }
 
     @Override
-    public List<ItemStack> getItems() {
-        return this.getContainerItems();
+    public NonNullList<ItemStack> getItems() {
+        return this.items;
     }
 
     @Override
-    public NonNullList<ItemStack> getContainerItems() {
-        return this.items;
+    public boolean stillValid(Player player) {
+        return true;
     }
 
     @Override
@@ -138,7 +137,7 @@ public class LanternMakerBlockEntity extends BlockEntity implements CraftingCont
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
         return this.saveWithoutMetadata(registries);
     }
 }
